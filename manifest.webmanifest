@@ -1,0 +1,9 @@
+{
+  "name": "Υπολογισμός ΑΗΚ – Φωτοβολταϊκά",
+  "short_name": "ΑΗΚ ΦΒ",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#17365d",
+  "icons": []
+}
