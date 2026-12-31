@@ -22,7 +22,7 @@ const defaults={prevImport:'22785',currImport:'',prevExport:'20369',currExport:'
 const STORE='ahkSolarValuesV2',HISTORY='ahkSolarHistoryV1';
 function values(){const d={};ids.forEach(id=>d[id]=document.getElementById(id).value);return d}
 function persist(){try{const d=values();localStorage.setItem(STORE,JSON.stringify(d));localStorage.setItem('ahkSolarLastPreviousImport',d.prevImport??'')}catch(e){document.getElementById('status').textContent='Δεν ήταν δυνατή η αποθήκευση. Έλεγξε τις ρυθμίσεις Safari.'}}
-function load(){let s={};try{s=JSON.parse(localStorage.getItem(STORE)||'{}');const last=localStorage.getItem('ahkSolarLastPreviousImport');if(last!==null)s.prevImport=last}catch(e){}ids.forEach(id=>document.getElementById(id).value=s[id]??defaults[id])}
+function load(){let s={};try{s=JSON.parse(localStorage.getItem(STORE)||'{}');const last=localStorage.getItem('ahkSolarLastPreviousImport');if(last!==null)s.prevImport=last}catch(e){}ids.forEach(id=>document.getElementById(id).value=s[id]??defaults[id]);['currImport','currExport','readingDate'].forEach(id=>document.getElementById(id).value='')}
 function getHistory(){try{return JSON.parse(localStorage.getItem(HISTORY)||'[]')}catch(e){return []}}
 function putHistory(h){localStorage.setItem(HISTORY,JSON.stringify(h))}
 function n(id){const x=parseFloat(document.getElementById(id).value);return Number.isFinite(x)?x:0}
